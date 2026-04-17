@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biomass Power Plant Illustrator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="forest-background" aria-hidden="true"></div>
+  <main class="app-shell">
+    <header class="app-header">
+      <div>
+        <h1>Biomass Power Plant Illustrator</h1>
+        <p>Explore how biomass is converted into electricity in a modern power plant.</p>
+      </div>
+      <button id="resetButton" class="primary-button">Reset Illustration</button>
+    </header>
+
+    <section class="content-grid">
+      <article class="diagram-panel">
+        <div class="diagram-container" aria-label="Biomass power plant illustration">
+          <svg viewBox="0 0 960 600" class="plant-svg" role="img" aria-labelledby="diagramTitle diagramDesc">
+            <title id="diagramTitle">Biomass power plant process illustration</title>
+            <desc id="diagramDesc">An interactive diagram showing biomass intake, combustion, steam generation, turbine movement, electricity output, and emissions control.</desc>
+            <defs>
+              <marker id="arrowHead" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+                <path d="M0,0 L12,6 L0,12 L3,6 Z" fill="#0ea5e9" />
+              </marker>
+              <marker id="returnArrowHead" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+                <path d="M0,0 L12,6 L0,12 L3,6 Z" fill="#fb7185" />
+              </marker>
+              <clipPath id="turbineClip">
+                <circle cx="520" cy="420" r="115" />
+              </clipPath>
+            </defs>
+
+            <g id="arrow-layer" aria-hidden="true">
+              <!-- Biomass Intake to Combustion -->
+              <path d="M 260 200 L 350 200" class="flow-arrow" marker-end="url(#arrowHead)" />
+              <!-- Combustion to Steam Generation -->
+              <path d="M 600 200 L 700 200" class="flow-arrow" marker-end="url(#arrowHead)" />
+              <!-- Steam Generation to Turbine -->
+              <path d="M 830 280 Q 900 400 650 490" class="flow-arrow" marker-end="url(#arrowHead)" />
+              <!-- Turbine to Generator -->
+              <path d="M 590 520 L 480 450" class="flow-arrow" marker-end="url(#arrowHead)" />
+              <!-- Generator to Emissions Control (return flow) -->
+              <path d="M 360 500 Q 300 500 200 480" class="return-arrow" marker-end="url(#returnArrowHead)" />
+            </g>
+
+            <g id="stage-1" class="stage highlight" data-stage="1">
+              <rect x="40" y="120" width="220" height="160" rx="18" class="stage-box" />
+              <image x="110" y="135" width="80" height="60" href="images/biomass.png" class="stage-image" id="stage-1-image" />
+              <text x="150" y="160" class="stage-title">Biomass Intake</text>
+              <text x="150" y="196" class="stage-text">
+                <tspan x="150" dy="0">Wood chips, agricultural</tspan>
+                <tspan x="150" dy="18">residue, and organic</tspan>
+                <tspan x="150" dy="18">waste arrive.</tspan>
+              </text>
+            </g>
+
+            <g id="stage-2" class="stage" data-stage="2">
+              <rect x="360" y="90" width="240" height="220" rx="18" class="stage-box" />
+              <image x="440" y="105" width="80" height="60" href="images/combustion.png" class="stage-image" id="stage-2-image" />
+              <text x="480" y="140" class="stage-title">Combustion</text>
+              <text x="480" y="176" class="stage-text">
+                <tspan x="480" dy="0">Biomass burns to release</tspan>
+                <tspan x="480" dy="18">heat energy.</tspan>
+              </text>
+            </g>
+
+            <g id="stage-3" class="stage" data-stage="3">
+              <image x="790" y="135" width="80" height="60" href="images/steam.png" class="stage-image" id="stage-3-image" />
+              <rect x="720" y="120" width="220" height="160" rx="18" class="stage-box" />
+              <text x="830" y="160" class="stage-title">Steam Generation</text>
+              <text x="830" y="196" class="stage-text">
+                <tspan x="830" dy="0">Heat turns water into</tspan>
+                <tspan x="830" dy="18">high-pressure steam.</tspan>
+              </text>
+            </g>
+
+            <g id="turbine-group" class="turbine-group" data-stage="4">
+              <image x="405" y="305" width="230" height="230" href="images/Project_UOT_Turbine.png" clip-path="url(#turbineClip)" />
+              <text x="520" y="540" class="stage-title">Turbine</text>
+              <text x="520" y="565" class="stage-text"></text>
+            </g>
+
+            <g id="generator-group" class="stage" data-stage="5">
+              <image x="340" y="465" width="60" height="50" href="images/generator.png" class="stage-image" id="stage-5-image" />
+              <rect x="320" y="450" width="320" height="110" rx="16" class="stage-box" />
+              <text x="480" y="495" class="stage-title">Generator</text>
+              <text x="480" y="525" class="stage-text">Mechanical motion becomes electricity.</text>
+            </g>
+
+            <g id="emissions-group" class="stage" data-stage="6">
+              <image x="110" y="395" width="80" height="60" href="images/emissions.png" class="stage-image" id="stage-6-image" />
+              <rect x="40" y="380" width="220" height="160" rx="18" class="stage-box" />
+              <text x="150" y="420" class="stage-title">Emissions Control</text>
+              <text x="150" y="450" class="stage-text">Filters capture particulates and reduce pollutants.</text>
+            </g>
+          </svg>
+        </div>
+      </article>
+
+      <aside class="info-panel">
+
+        <div class="detail-card" id="detailCard">
+          <h2>Plant Process</h2>
+          <p>Select a stage to learn more about its role in the biomass power plant.</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
